@@ -1,0 +1,28 @@
+version: "2"
+
+run:
+  modules-download-mode: readonly
+  allow-parallel-runners: true
+
+linters:
+  enable:
+    - staticcheck
+    - errcheck
+    - gosec
+    - whitespace
+  exclusions:
+    generated: lax
+    warn-unused: true
+    presets:
+      - common-false-positives
+      - legacy
+      - std-error-handling
+
+formatters:
+  exclusions:
+    generated: lax
+    warn-unused: true
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/boostvolt/expo-server-sdk-go

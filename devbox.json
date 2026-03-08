@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.0/.schema/devbox.schema.json",
+  "packages": [
+    "go@1.26.0",
+    "gopls@0.21.0",
+    "pre-commit@4.5.1",
+    "golangci-lint@2.9.0",
+    "goreleaser@2.13.3"
+  ],
+  "env": {
+    "PATH": "$PATH:$PWD/bin",
+    "GO_ENV": "development",
+    "TZ": "UTC"
+  },
+  "shell": {
+    "scripts": {
+      "setup": [
+        "pre-commit install"
+      ],
+      "lint": "golangci-lint run ./...",
+      "test": "go test -v ./...",
+      "release": "goreleaser release --clean"
+    }
+  }
+}
